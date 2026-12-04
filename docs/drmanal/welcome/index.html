@@ -265,19 +265,28 @@ footer{background:var(--forest);color:#C9D9D2;font-size:13px;padding-block:24px}
 @media (max-width:980px){.split{grid-template-columns:1fr;gap:28px}.ch-title{position:static}.week{grid-template-columns:repeat(4,1fr)}.track-pay{grid-template-columns:repeat(3,1fr);row-gap:40px}.track-pay::before{display:none}.paygrid{grid-template-columns:1fr}.bankcard{max-width:440px}.gates{grid-template-columns:repeat(3,1fr);row-gap:30px}.gate::before{display:none}.wa-grid{grid-template-columns:1fr}.swipe{display:block}.qs{grid-template-columns:1fr}}
 @media (max-width:700px){.hero-in{grid-template-columns:1fr;padding-top:56px}.hero-pic{justify-self:center;width:min(80%,300px)}.tabs{margin-bottom:28px}.letter{grid-template-columns:1fr;padding:28px 24px;top:-36px;margin-bottom:-36px}.letter p{font-size:19px}.ch{padding-block:56px}.duo,.incl,.procs,.prom,.week-notes,.wa-steps{grid-template-columns:1fr}.prom div,.prom div:nth-child(odd),.prom div:nth-child(even){padding:20px 0;border-right:0}.week{grid-template-columns:repeat(2,1fr)}.day{min-height:110px}.track-pay{grid-template-columns:1fr 1fr}.gates{grid-template-columns:repeat(2,1fr)}.dash-body,.lap-body{grid-template-columns:1fr}.dash-side{display:flex;overflow-x:auto}.ds{flex:0 0 auto}.fam{border-right:0;border-bottom:1px solid var(--rule)}.stop{grid-template-columns:1fr}.mini b{display:none}}
 @media print{.mini,.tabs,.swipe{display:none!important}.ch-title{position:static}.board,.lap,.phone,.bankcard,.box,.q,.pc,.stop,.letter{break-inside:avoid}.ch{padding-block:48px}.hero-in{padding-top:56px}.rv,.bar{opacity:1!important;transform:none!important}}
+.tabs{align-items:center}
+.tabs button,.tabs .dl{white-space:nowrap}
+.tabs .dl{display:inline-flex;align-items:center;gap:4px;color:var(--mint);font:600 12.5px var(--sans);text-decoration:none;padding:8px 10px;border-radius:999px;transition:background-color .2s,color .2s}
+.tabs .dl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .dl:hover{background:rgba(244,239,230,.14);color:#fff}
+.tabs .dl:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tabs .sep{width:1px;height:22px;background:rgba(244,239,230,.2);margin:0 4px}
+.mini .tabs .dl{padding:6px 8px;font-size:12px}
+@media (max-width:420px){.tabs .dl{padding:8px 5px}.tabs button{padding:10px 12px;font-size:14px}.tabs .sep{margin:0 2px}}
 </style>
 </head>
 <body>
 
 
-<div class="mini" id="mini"><div class="wrap mini-in"><b>Dr. Manal Adi</b><div class="tabs" role="tablist"><button type="button" data-v="onboarding" class="on">Onboarding</button><button type="button" data-v="plan">Action plan</button></div></div></div>
+<div class="mini" id="mini"><div class="wrap mini-in"><b>Dr. Manal Adi</b><div class="tabs" role="tablist"><button type="button" data-v="onboarding" class="on">Onboarding</button><a class="dl" href="https://hatemelshiekh.github.io/Mywebsite/drmanal/pdf/Dr-Manal-Adi-Onboarding.pdf" download target="_blank" rel="noopener" aria-label="Download Onboarding PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</a><span class="sep"></span><button type="button" data-v="plan">Action plan</button><a class="dl" href="https://hatemelshiekh.github.io/Mywebsite/drmanal/pdf/Dr-Manal-Adi-Action-Plan.pdf" download target="_blank" rel="noopener" aria-label="Download Action plan PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</a></div></div></div>
 
 <header class="hero">
   <div class="wrap hero-in">
     <div>
       <h1>Welcome on board, <em>Dr.&nbsp;Manal</em></h1>
       <p class="lede">Everything you need for a smooth start, and the plan that takes you from first steps to your first live campaign.</p>
-      <div class="tabs" role="tablist" id="tabs-main"><button type="button" data-v="onboarding" class="on">Onboarding</button><button type="button" data-v="plan">Action plan</button></div>
+      <div class="tabs" role="tablist" id="tabs-main"><button type="button" data-v="onboarding" class="on">Onboarding</button><a class="dl" href="https://hatemelshiekh.github.io/Mywebsite/drmanal/pdf/Dr-Manal-Adi-Onboarding.pdf" download target="_blank" rel="noopener" aria-label="Download Onboarding PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</a><span class="sep"></span><button type="button" data-v="plan">Action plan</button><a class="dl" href="https://hatemelshiekh.github.io/Mywebsite/drmanal/pdf/Dr-Manal-Adi-Action-Plan.pdf" download target="_blank" rel="noopener" aria-label="Download Action plan PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</a></div>
     </div>
   </div>
 </header>
