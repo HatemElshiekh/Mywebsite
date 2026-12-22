@@ -493,7 +493,7 @@ footer{background:var(--forest);color:#C9D9D2;font-size:13px;padding-block:24px}
   var KEY = 'manal-ob3-checks', st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){}
   var you = [['meet','Onboarding meeting','6, 12 or 13 December: we share ideas and choose where to start'],['cert','Your certificates and degrees','Just their names'],['acc','Admin access to your accounts','Instagram, LinkedIn and Google, with you staying the owner'],['db','Your patient database','Shared with us under strict confidentiality']];
-  var us = [['dom','Domain and hosting booked','drmanaladi.com, first week of January'],['brand','Branding proposal','The direction for your brand'],['des','Designer selected','To bring your brand to life'],['wire','Website goal and wireframe','Ready in January']];
+  var us = [['dom','Domain and hosting booked','manaladi.com, first week of January'],['brand','Branding proposal','The direction for your brand'],['des','Designer selected','To bring your brand to life'],['wire','Website goal and wireframe','Ready in January']];
   function draw(id, list){ document.getElementById(id).innerHTML = list.map(function(x){ var on = !!st[x[0]]; return '<li><label for="c-'+x[0]+'"><input type="checkbox" id="c-'+x[0]+'" data-k="'+x[0]+'"'+(on?' checked':'')+'><span><b>'+x[1]+'</b><span>'+x[2]+'</span></span></label></li>'; }).join(''); }
   draw('chk-you', you); draw('chk-us', us);
   document.addEventListener('change', function(e){ var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (!k) return; if (e.target.checked) st[k] = 1; else delete st[k]; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(x){} });
