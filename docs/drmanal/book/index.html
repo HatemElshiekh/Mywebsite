@@ -83,7 +83,7 @@ const F=[
  {k:'why',q:'What is the visit for?',s:'Choose one, then tap Next',g:'visit',o:[['a checkup','Checkup'],['vaccines','Vaccines'],['a sick visit','My child is unwell'],['growth or feeding','Growth or feeding'],['development or behaviour','Development or behaviour'],['a second opinion','A second opinion']]},
  {k:'name',q:'Who is the visit for?',s:'Choose son or daughter, type the name, then tap Next',g:'name'},
  {k:'age',q:'How old is your child?',s:'Choose one, then tap Next',g:'age',o:[['a newborn','Newborn'],['under 1 year old','Under 1 year'],['1 to 3 years old','1 to 3 years'],['4 to 12 years old','4 to 12 years'],['a teenager','Teenager']]},
- {k:'when',q:'When suits you best?',s:'Choose one, then tap Next',g:'time',o:[['weekday mornings','Weekday mornings'],['weekday afternoons','Weekday afternoons'],['Saturday','Saturday'],['the earliest time you have','The earliest time you have']]}];
+ {k:'when',q:'When suits you best?',s:'Choose one, then tap Next',g:'time',o:[['the earliest time you have','The earliest time you have'],['weekday mornings','Weekday mornings'],['weekday afternoons','Weekday afternoons'],['Saturday','Saturday']]}];
 const st={},$=id=>document.getElementById(id);let cur=0,pick='',sex='';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const done=()=>cur>=F.length;
