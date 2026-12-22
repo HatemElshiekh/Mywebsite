@@ -38,6 +38,8 @@ main{margin-top:-48px;position:relative;padding-bottom:140px}
 .mono{width:64px;height:64px;border-radius:50%;border:2px solid var(--forest);display:grid;place-items:center;font:400 26px "DM Serif Display",Georgia,serif}
 .combo{display:flex;align-items:center;gap:10px;font:700 18px var(--serif)}
 .combo i{width:26px;height:36px;border-radius:13px 13px 0 0;background:var(--brand)}
+.brands{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.brands img{height:26px;width:auto;max-width:31%;object-fit:contain;display:block}
 .solo{width:54px;height:54px;border-radius:27px 27px 6px 27px;background:var(--brand);transform:rotate(45deg)}
 .badge{width:78px;height:78px;border-radius:50%;background:var(--forest);color:var(--cream);display:grid;place-items:center;text-align:center;font:700 10px/1.2 var(--serif);letter-spacing:.03em;padding:8px;box-shadow:inset 0 0 0 4px var(--forest),inset 0 0 0 5.5px var(--mint)}
 .f1{font:400 28px "DM Serif Display",Georgia,serif}.f2{font:600 26px var(--sans);letter-spacing:-.02em}.f3{font:800 26px Nunito,sans-serif}.f4{font:700 34px Caveat,cursive}
@@ -82,12 +84,12 @@ textarea:focus{outline:none;border-color:var(--brand)}
 {
 const svg=p=>`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
 const Q=[
- {id:"type",t:"Which kind of logo feels most like you?",h:"Pick one or two. The famous names show what each kind looks like.",multi:2,grid:"g3",o:[
-  ["Your name in letters",`<span class="wm">Manal Adi</span>`,"Like Google, Coca-Cola, Disney"],
-  ["Initials",`<span class="mono">MA</span>`,"Like IBM, HP, Louis Vuitton"],
-  ["A small symbol + name",`<span class="combo"><i></i>Manal Adi</span>`,"Like Pampers, Mastercard, Lacoste"],
-  ["A symbol on its own",`<span class="solo"></span>`,"Like Apple, Nike, Shell"],
-  ["A round badge",`<span class="badge">DR. MANAL<br>ADI</span>`,"Like Starbucks, BMW, NASA"]]},
+ {id:"type",t:"Which kind of logo feels most like you?",h:"Pick one or two. The famous logos under each one show what it looks like.",multi:2,grid:"g3",o:[
+  ["Your name in letters",`<span class="wm">Manal Adi</span>`,["google","cocacola","disney"]],
+  ["Initials",`<span class="mono">MA</span>`,["ibm","hp","lv"]],
+  ["A small symbol + name",`<span class="combo"><i></i>Manal Adi</span>`,["pampers","mastercard","lacoste"]],
+  ["A symbol on its own",`<span class="solo"></span>`,["apple","nike","shell"]],
+  ["A round badge",`<span class="badge">DR. MANAL<br>ADI</span>`,["starbucks","bmw","nasa"]]]},
  {id:"name",t:"How should your name appear?",h:"Pick one.",multi:1,grid:"g2",o:[["Dr. Manal Adi"],["Manal Adi"],["Dr. Manal"],["Something else (tell us below)"]]},
  {id:"lang",t:"Which languages?",h:"Pick one.",multi:1,grid:"g3",o:[["English only"],["English and Arabic"],["Arabic first, then English"]]},
  {id:"feel",t:"How should parents feel when they see it?",h:"Pick up to three.",multi:3,chips:1,o:[["Warm"],["Calm"],["Safe"],["Playful"],["Elegant"],["Modern"],["Gentle"],["Expert"],["Joyful"],["Classic"]]},
@@ -139,7 +141,7 @@ let S={};try{S=JSON.parse(localStorage.getItem("ma-logo")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("ma-logo",JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const box=document.getElementById("qs");
-box.innerHTML=Q.map((q,i)=>`<section class="q" id="q-${q.id}"><h2>${q.t}</h2><p class="hint">${q.h}</p>${q.text?`<textarea id="t-${q.id}" placeholder="${q.ph}"></textarea>`:`<div class="${q.chips?"chips":"opts "+q.grid}">${q.o.map((o,j)=>`<button type="button" class="o" id="o-${q.id}-${j}" data-q="${i}" data-j="${j}" aria-pressed="false">${o[1]?`<span class="pic">${o[1]}</span>`:""}<span>${o[0]}${o[2]?`<small>${o[2]}</small>`:""}</span></button>`).join("")}</div>`}</section>`).join("");
+box.innerHTML=Q.map((q,i)=>`<section class="q" id="q-${q.id}"><h2>${q.t}</h2><p class="hint">${q.h}</p>${q.text?`<textarea id="t-${q.id}" placeholder="${q.ph}"></textarea>`:`<div class="${q.chips?"chips":"opts "+q.grid}">${q.o.map((o,j)=>`<button type="button" class="o" id="o-${q.id}-${j}" data-q="${i}" data-j="${j}" aria-pressed="false">${o[1]?`<span class="pic">${o[1]}</span>`:""}<span>${o[0]}</span>${o[2]?`<span class="brands">${o[2].map(b=>`<img src="brands/${b}.svg" alt="${b}" loading="lazy">`).join("")}</span>`:""}</button>`).join("")}</div>`}</section>`).join("");
 const answered=q=>q.text?!!(S[q.id]||"").trim():(S[q.id]||[]).length>0;
 function paint(){
  Q.forEach(q=>{if(q.text)return;const sel=S[q.id]||[];q.o.forEach((o,j)=>document.getElementById(`o-${q.id}-${j}`).setAttribute("aria-pressed",sel.includes(j)))});
